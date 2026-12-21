@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: saldo-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: saldo-api
+  template:
+    metadata:
+      labels:
+        app: saldo-api
+    spec:
+      containers:
+      - name: saldo-api
+        image: "$IMAGE"
+        ports:
+        - name: http
+          containerPort: 8080
+        readinessProbe:
+          httpGet:
+            port: http
+            path: /health
+          periodSeconds: 5
+          timeoutSeconds: 2
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi

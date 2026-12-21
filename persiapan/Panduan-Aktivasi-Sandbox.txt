@@ -1,0 +1,33 @@
+CONTAINER & OPENSHIFT FUNDAMENTALS     /     PERSIAPAN PESERTA                                    01
+Pendaftaran Red Hat Developer Sandbox
+Gunakan akun Red Hat Anda sendiri untuk praktikum OpenShift. Anda hanya perlu browser.
+Sebelum mulai
+Pastikan Anda bisa membuka email yang digunakan untuk mendaftar.
+1    Buka halaman pendaftaran
+https://developers.redhat.com/developer-sandbox
+Pilih “Start your sandbox for free”. Jika sudah punya akun Red Hat, langsung ke langkah 3.
+2    Buat dan verifikasi akun Red Hat
+Pilih “Register” atau “Create account”. Isi formulir, buat kata sandi yang unik, lalu baca ketentuan sebelum mendaftar.
+Jika Red Hat mengirim email verifikasi, buka tautan di dalamnya.
+3    Aktifkan Developer Sandbox
+https://sandbox.redhat.com/
+Masuk dengan akun Red Hat Anda. Lengkapi profil bila diminta, lalu pilih opsi aktivasi gratis. Proses ini bisa memakan waktu beberapa menit.
+Jika diminta memverifikasi nomor HP, pilih kode negara (Indonesia +62), masukkan nomor Anda, lalu ketik kode dari SMS di halaman Red Hat.
+MASA AKTIF SANDBOX
+Akses gratis berlaku selama 30 hari. Pastikan masa aktifnya mencakup jadwal praktikum.
+CONTAINER & OPENSHIFT FUNDAMENTALS     /     PERSIAPAN PESERTA                                    02
+Cek akses OpenShift
+4    Buka OpenShift Web Console
+Di dashboard Sandbox, cari kartu “OpenShift” dan klik “Try it” atau “Launch”.
+Jika muncul pilihan login, pilih “DevSandbox” atau “Developer Sandbox”, lalu masuk dengan akun yang sama.
+5    Periksa akses ke project latihan
+Buka Workloads → Pods. Di menu Project, pilih nama project Anda (biasanya berakhiran -dev), bukan “All Projects”.
+Jika halaman Pods terbuka tanpa pesan “Forbidden” atau “Access denied”, akses Anda sudah siap. Daftar pod boleh kosong. Anda tidak perlu membuat deployment.
+Jika instruktur meminta bukti, kirim tangkapan layar yang hanya menampilkan nama project dan status halaman Pods.
+Kendala saat pendaftaran atau login
+Email atau kode belum masuk — Periksa folder spam dan alamat email. Untuk SMS, cek kode negara dan nomor HP. Gunakan opsi kirim ulang bila tersedia.
+Status “Pending” atau “Manual approval” — Ikuti petunjuk di email Red Hat. Beri tahu instruktur jika akun belum aktif setelah 24 jam. Hubungi devsandbox@redhat.com jika Red Hat memintanya atau jadwal praktikum sudah dekat. Hindari membuat akun kedua.
+Project tidak muncul atau akses ditolak — Keluar dari konsol, lalu masuk kembali melalui dashboard Sandbox dengan akun yang terdaftar. Jika masih gagal, laporkan pesan error dan waktu kejadian kepada instruktur.
+KEAMANAN AKUN
+Jangan bagikan kata sandi, OTP, token login, atau tautan verifikasi. Tutupi data pribadi pada tangkapan layar sebelum mengirimnya.
+https://developers.redhat.com/developer-sandbox/FAQ

@@ -1,0 +1,14 @@
+# ALP Checkpoint 5
+
+Baca [panduan peserta](../Panduan-Peserta.md). Gunakan [starter peserta](participant/) jika perlu menyiapkan ulang aplikasi latihan. Sesuaikan placeholder `$IMAGE` di manifest dengan image project latihan Anda. Gunakan data fiktif.
+
+Simpan [cek-alp.sh](cek-alp.sh) sebagai `~/cek-alp.sh` di Web Terminal. Pastikan `oc project -q` menunjukkan project Sandbox yang ditugaskan. Jalankan perintah sesuai kondisi masing-masing, bukan sekaligus:
+
+```bash
+bash ~/cek-alp.sh baseline
+bash ~/cek-alp.sh incident
+bash ~/cek-alp.sh rollback
+bash ~/cek-alp.sh recovery
+```
+
+Gunakan satu project selama empat tahap. Simpan hasil sebelum melanjutkan. Skor pada tahap pemulihan adalah kumulatif, bukan poin tambahan untuk dijumlahkan.
