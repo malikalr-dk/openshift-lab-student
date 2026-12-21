@@ -29,26 +29,26 @@ Anda akan membuat playbook untuk memeriksa disk dan respons HTTP, lalu melihat k
 Fokus latihan
 Pemeriksaan layanan HTTP dan pemakaian disk di localhost dengan Ansible
 Lingkungan lokal
-Gunakan macOS, Linux atau WSL. Siapkan dua terminal di folder lab dan aktifkan virtualenv.
+Gunakan macOS, Linux, atau WSL dengan Python 3.12–3.14. Siapkan dua terminal di folder lab.
 Pemeriksaan awal
 Gunakan localhost sebagai target dan port 8080 untuk server HTTP latihan. Siapkan checker di laptop.
 Unduh checker dan panduan lab
 Buka slide 4 sebelum memulai praktik. Ikuti waktu pemeriksaan yang tertera pada setiap tahap.
-Pakai cek-sesi12.sh dari instruktur di laptop. Aktifkan virtualenv Ansible. Jalankan checker dari folder lab. Jika alat belum tersedia, tunda penilaian.
+Unduh cek-sesi12.sh dari folder sesi dan simpan di direktori home laptop. Aktifkan virtualenv Ansible. Jalankan checker dari folder lab. Jika alat belum tersedia, tunda penilaian.
 
-Gunakan Bash atau Zsh. Pada Windows, buka kedua terminal di distro WSL2 yang sama. Gunakan folder home Linux. Siapkan Python dengan modul venv dan pip serta akses ke repositori paket yang diizinkan. Contoh ini memakai folder baru. Jika nama folder sudah ada, pilih nama baru dan sesuaikan semua perintah. Hentikan langkah jika ada perintah yang gagal.
+Gunakan Bash atau Zsh. Pada Windows, buka kedua terminal di distro WSL2 yang sama. Gunakan folder home Linux. Siapkan Python 3.12–3.14 dengan modul venv dan pip serta akses ke repositori paket yang diizinkan. Contoh ini memakai folder baru. Jika nama folder sudah ada, pilih nama baru dan sesuaikan semua perintah. Hentikan langkah jika ada perintah yang gagal.
 
 Terminal A
-python3 --version
+python3.12 --version
 mkdir "$HOME/ansible-saldo"
 cd "$HOME/ansible-saldo"
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install 'ansible-core==2.21.*'
 ansible-playbook --version
 curl --version
 
-Gunakan perintah python3.12 sebagai pengganti python3 bila itu nama interpreter yang sesuai. Keberhasilan server membuka port akan diperiksa saat simulasi dimulai. Jika port terpakai, pilih port kosong dan sesuaikan semua URL latihan, termasuk di cek.yml. Di terminal checker, atur LAB_HTTP_PORT ke port yang sama, misalnya export LAB_HTTP_PORT=18080. Tidak perlu VM tambahan, cluster, akses root, atau SSH.
+Jika memakai Python 3.13 atau 3.14, gunakan interpreter tersebut pada kedua perintah di atas. Keberhasilan server membuka port akan diperiksa saat simulasi dimulai. Jika port terpakai, pilih port kosong dan sesuaikan semua URL latihan, termasuk di cek.yml. Di terminal checker, atur LAB_HTTP_PORT ke port yang sama, misalnya export LAB_HTTP_PORT=18080. Tidak perlu VM tambahan, cluster, akses root, atau SSH.
 
 https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_installation.html
 https://docs.ansible.com/projects/ansible/latest/reference_appendices/release_and_maintenance.html

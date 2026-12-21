@@ -26,7 +26,7 @@ Jika halaman Pods terbuka tanpa pesan “Forbidden” atau “Access denied”, 
 Jika instruktur meminta bukti, kirim tangkapan layar yang hanya menampilkan nama project dan status halaman Pods.
 Kendala saat pendaftaran atau login
 Email atau kode belum masuk — Periksa folder spam dan alamat email. Untuk SMS, cek kode negara dan nomor HP. Gunakan opsi kirim ulang bila tersedia.
-Status “Pending” atau “Manual approval” — Ikuti petunjuk di email Red Hat. Beri tahu instruktur jika akun belum aktif setelah 24 jam. Hubungi devsandbox@redhat.com jika Red Hat memintanya atau jadwal praktikum sudah dekat. Hindari membuat akun kedua.
+Status “Pending” atau “Manual approval” — Ikuti petunjuk di email Red Hat. Jika status belum berubah mendekati jadwal praktikum, beri tahu instruktur. Jangan buat akun kedua.
 Project tidak muncul atau akses ditolak — Keluar dari konsol, lalu masuk kembali melalui dashboard Sandbox dengan akun yang terdaftar. Jika masih gagal, laporkan pesan error dan waktu kejadian kepada instruktur.
 KEAMANAN AKUN
 Jangan bagikan kata sandi, OTP, token login, atau tautan verifikasi. Tutupi data pribadi pada tangkapan layar sebelum mengirimnya.

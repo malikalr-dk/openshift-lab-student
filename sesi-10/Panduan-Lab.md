@@ -1,7 +1,7 @@
 # Panduan lab sesi 10: OpenShift Security: SCC, RBAC & Service Accounts
 
 
-**Pembaruan lokal:** checker sesi ini ada di folder yang sama, file `cek-sesi10.sh`. Simpan sebagai `~/cek-sesi10.sh`. Web Terminal tidak perlu Python.
+**Checker:** checker sesi ini ada di folder yang sama, file `cek-sesi10.sh`. Simpan sebagai `~/cek-sesi10.sh`. Web Terminal tidak perlu Python.
 
 ## Slide 3
 
@@ -20,7 +20,7 @@ Pemeriksaan awal
 Gunakan satu terminal Bash. Simpan variabel RUN, OP dan APP sampai lab selesai.
 Unduh checker dan panduan lab
 Buka slide 4 sebelum memulai praktik. Ikuti waktu pemeriksaan yang tertera pada setiap tahap.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi10.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi10.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 
 Jalankan secara privat. Cocokkan kedua keluaran pertama dengan penugasan. Jika berbeda, berhenti. Jangan menampilkan konfigurasi login. Gunakan satu konteks sampai pembersihan selesai.
 
@@ -37,6 +37,9 @@ for r in pods serviceaccounts configmaps secrets roles.rbac.authorization.k8s.io
   for v in get create delete; do laboc auth can-i "$v" "$r"; done
 done
 laboc auth can-i create pods --subresource=exec
+laboc auth can-i list serviceaccounts
+laboc auth can-i list rolebindings.rbac.authorization.k8s.io
+command -v oc && command -v jq
 
 Fasilitator perlu izin membuat Role dan memberikan izin baca objek yang sudah dimilikinya. Jika dibatasi, gunakan hasil contoh untuk diskusi. Jangan tambahkan izin tingkat cluster. Pastikan kedua Pod dapat menarik image Python yang disetujui dan menghubungi API Kubernetes.
 
@@ -44,6 +47,8 @@ Kubernetes   /   Using RBAC Authorization
 https://kubernetes.io/docs/reference/access-authn-authz/rbac/
 
 `````
+
+Jika memakai lebih dari satu run latihan dalam satu project, berikan "$RUN" sebagai argumen kedua setelah tahap checker.
 
 ## Slide 4
 
@@ -62,7 +67,7 @@ bash ~/cek-sesi10.sh grant
 Setelah kedua RoleBinding dihapus.
 bash ~/cek-sesi10.sh revoke
 Simpan hasil tiap tahap sebelum lanjut ke langkah berikutnya. Checker memakai project latihan aktif; tidak perlu mengetik RUN di perintah cek.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi10.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi10.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 Contoh output lengkap ada di slide Verifikasi.
 `````
 
@@ -294,7 +299,7 @@ laboc get role "$APP" -o yaml
 cat "$OP-grant.txt" "$OP-revoke.txt"
 Periksa apakah hasil uji mencakup permintaan ke pods/log. Hindari menyimpulkan izin yang belum diuji.
 Role operator hanya memberi get pada pods untuk satu nama. Akses log memerlukan get pada pods/log untuk nama tersebut dan binding yang sesuai. Tinjau aturan lain sebelum menyimpulkan hak efektif akun.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi10.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi10.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 `````
 
 ## Slide 24
@@ -328,7 +333,7 @@ Lulus. Dua GET yang diizinkan berhasil, sisanya ditolak. Skor otomatis 60/80.
 Lulus. Setelah RoleBinding dihapus, enam GET kembali ditolak. Skor otomatis 80/80.
 Checker menguji GET dari dalam Pod. Lihat langkah lengkap pada panduan praktik.
 Simpan satu hasil per tahap sebelum mengubah kondisi lab. Jika checker menampilkan Belum bisa dicek, periksa izin dan prasyarat sebelum melanjutkan. Hasil yang tercantum adalah contoh simulasi, bukan hasil uji langsung di akun peserta.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi10.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi10.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 Role operator hanya memberi get pada pods untuk satu nama. Akses log memerlukan get pada pods/log untuk nama tersebut dan binding yang sesuai. Tinjau aturan lain sebelum menyimpulkan hak efektif akun.
 `````
 

@@ -1,7 +1,9 @@
 # Panduan lab sesi 5: Image Registry, ConfigMap & Secret
 
 
-**Pembaruan lokal:** checker sesi ini ada di folder yang sama, file `cek-sesi5.sh`. Simpan sebagai `~/cek-sesi5.sh`. Web Terminal tidak perlu Python.
+**Checker:** checker sesi ini ada di folder yang sama, file `cek-sesi5.sh`. Simpan sebagai `~/cek-sesi5.sh`. Web Terminal tidak perlu Python.
+
+Gunakan kembali [folder build dari Sesi 4](../sesi-04/Panduan-Lab.md#siapkan-direktori-build-dari-git). Jika belum ada, ikuti langkah salin di panduan tersebut.
 
 ## Slide 3
 
@@ -18,9 +20,9 @@ Pemeriksaan versi image dan perubahan konfigurasi API tanpa build ulang
 Sebelum mulai
 Gunakan saldo-api dari sesi 4. Pastikan /health mengembalikan UP-blue-false.
 Pemeriksaan awal
-Buka folder saldo-lab di Web Terminal. Catat digest saldo:1.0 sebelum memulai build.
+Buka ~/saldo-lab. Jika belum ada, ikuti panduan Sesi 4. Catat digest saldo:1.0 sebelum build.
 Unduh checker dan panduan lab
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi5.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi5.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 
 Instruktur perlu menyediakan registry internal aktif, akses build, izin mengelola ConfigMap dan Secret dummy, serta izin mengubah Deployment. Gunakan satu project terpisah per kelompok. Pertahankan shell Bash yang sama sepanjang praktik.
 
@@ -456,7 +458,7 @@ oc get deploy saldo-api -o jsonpath='{.spec.template.spec.containers[0].image}'
 oc get cm saldo-config -o jsonpath='{.data.COLOR}'
 Buka /health dan /saldo pada Route saldo-api. Catat kedua respons tanpa menampilkan isi Secret.
 Tag 1.1 mencatat hasil build. Deployment tetap merujuk digest 1.0. Jika digest sama, isi kedua image identik. Pod baru membaca green saat container mulai.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi5.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi5.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 `````
 
 ## Slide 23
@@ -490,7 +492,7 @@ bash ~/cek-sesi5.sh
 Lulus. Tag 1.1, konfigurasi, Route, dan API sesuai sesi 5. Skor otomatis 80/80.
 Jika /health masih menampilkan blue, periksa kapan Pod dibuat dan bagaimana COLOR dibaca.
 Simpan satu hasil per tahap sebelum mengubah kondisi lab. Jika checker menampilkan Belum bisa dicek, periksa izin dan prasyarat sebelum melanjutkan. Hasil yang tercantum adalah contoh simulasi, bukan hasil uji langsung di akun peserta.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi5.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi5.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 Tag 1.1 mencatat hasil build. Deployment tetap merujuk digest 1.0. Jika digest sama, isi kedua image identik. Pod baru membaca green saat container mulai.
 `````
 

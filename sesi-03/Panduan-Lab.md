@@ -1,7 +1,7 @@
 # Panduan lab sesi 3: OpenShift Platform, Project & CLI
 
 
-**Pembaruan lokal:** checker sesi ini ada di folder yang sama, file `cek-sesi3.sh`. Simpan sebagai `~/cek-sesi3.sh`. Web Terminal tidak perlu Python.
+**Checker:** checker sesi ini ada di folder yang sama, file `cek-sesi3.sh`. Simpan sebagai `~/cek-sesi3.sh`. Web Terminal tidak perlu Python.
 
 ## Slide 3
 
@@ -21,7 +21,7 @@ Buka Web Terminal lewat ikon >_ di bagian atas konsol.
 Buka Developer Sandbox
 Panduan aktivasi akun
 Unduh checker dan panduan lab
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi3.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi3.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 
 Panduan akun
 
@@ -296,7 +296,7 @@ oc get deployment saldo-demo
 oc get pods -l app=saldo-demo
 Hapus filter nama di Web Console. Bandingkan daftar Deployment dan Pod sebelum dan sesudah perubahan.
 Hasil pencarian kosong karena filter berada di halaman Deployments. oc get deployment saldo-demo memeriksa objek langsung berdasarkan nama. Dengan target nol, tidak adanya Pod sesuai konfigurasi.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi3.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi3.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 `````
 
 ## Slide 22
@@ -326,9 +326,10 @@ Perintah dan contoh hasil simulasi
 bash ~/cek-sesi3.sh
 
 Lulus. saldo-demo ada, target 0, dan tidak ada Pod. Skor otomatis 80/80.
+Simpan hasil ini.
 Jika target sudah nol tetapi masih ada Pod, periksa label dan pemilik Pod sebelum mengambil tindakan.
 Simpan satu hasil per tahap sebelum mengubah kondisi lab. Jika checker menampilkan Belum bisa dicek, periksa izin dan prasyarat sebelum melanjutkan. Hasil yang tercantum adalah contoh simulasi, bukan hasil uji langsung di akun peserta.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi3.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi3.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 Hasil pencarian kosong karena filter berada di halaman Deployments. oc get deployment saldo-demo memeriksa objek langsung berdasarkan nama. Dengan target nol, tidak adanya Pod sesuai konfigurasi.
 `````
 

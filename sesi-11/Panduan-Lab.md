@@ -1,7 +1,7 @@
 # Panduan lab sesi 11: OpenShift Observability & Troubleshooting
 
 
-**Pembaruan lokal:** checker sesi ini ada di folder yang sama, file `cek-sesi11.sh`. Simpan sebagai `~/cek-sesi11.sh`. Web Terminal tidak perlu Python.
+**Checker:** checker sesi ini ada di folder yang sama, file `cek-sesi11.sh`. Simpan sebagai `~/cek-sesi11.sh`. Web Terminal tidak perlu Python.
 
 ## Slide 3
 
@@ -20,7 +20,7 @@ Pemeriksaan awal
 Siapkan Web Terminal dan periksa izin membaca Pod, event dan log. Catat UID Deployment latihan.
 Unduh checker dan panduan lab
 Buka slide 4 sebelum memulai praktik. Ikuti waktu pemeriksaan yang tertera pada setiap tahap.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi11.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi11.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 
 Gunakan satu terminal Bash untuk seluruh praktik. Pastikan hanya satu kelompok yang menjalankan skenario ini dalam project tersebut. Instruktur perlu memastikan image UBI 9 Minimal dapat ditarik, tersedia /bin/sh dan sleep, serta kuota cukup untuk satu Pod kecil.
 
@@ -58,7 +58,7 @@ Setelah rollout
 Saat Pod pengganti siap dan log memuat OK COLOR=blue, jalankan
 bash ~/cek-sesi11.sh recovery
 Simpan log Pod lama sebelum mengubah COLOR. Log itu bisa hilang saat Pod diganti.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi11.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi11.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 Kapan checker dijalankan?
 Saat insiden
 Catat UID dengan oc get pod "$POD" -o jsonpath='{.metadata.uid}' setelah container pertama kali restart.
@@ -435,7 +435,7 @@ sleep 60
 oc get pod "$BARU"
 Jika nama Pod sudah berubah, cari penyebabnya sebelum membandingkan kedua pengamatan.
 RESTARTS mencatat restart container dalam satu Pod. Pod pengganti memiliki UID dan hitungan sendiri. Bukti perbaikan mencakup konfigurasi, log sukses dan dua pengamatan stabil. Batasi kesimpulan pada durasi uji.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi11.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi11.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 `````
 
 ## Slide 24
@@ -468,7 +468,7 @@ Lulus. Pod belum Ready, container cek restart, log ERROR COLOR kosong. Skor taha
 Lulus. Pod pengganti Ready dan log OK COLOR=blue. Skor otomatis 80/80.
 Jika checker tidak menemukan kondisi awal, periksa apakah hasil incident tersimpan di terminal yang sama.
 Simpan satu hasil per tahap sebelum mengubah kondisi lab. Jika checker menampilkan Belum bisa dicek, periksa izin dan prasyarat sebelum melanjutkan. Hasil yang tercantum adalah contoh simulasi, bukan hasil uji langsung di akun peserta.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi11.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi11.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 RESTARTS mencatat restart container dalam satu Pod. Pod pengganti memiliki UID dan hitungan sendiri. Bukti perbaikan mencakup konfigurasi, log sukses dan dua pengamatan stabil. Batasi kesimpulan pada durasi uji.
 `````
 

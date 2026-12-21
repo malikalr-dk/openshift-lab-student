@@ -1,7 +1,11 @@
 # Panduan lab sesi 9: Oracle Integration, Database Backup & Recovery
 
 
-**Pembaruan lokal:** checker sesi ini ada di folder yang sama, file `cek-sesi9.sh`. Simpan sebagai `~/cek-sesi9.sh`. Web Terminal tidak perlu Python.
+**Checker:** checker sesi ini ada di folder yang sama, file `cek-sesi9.sh`. Simpan sebagai `~/cek-sesi9.sh`. Web Terminal tidak perlu Python.
+
+## Kesiapan project untuk latihan Oracle
+
+Sebelum praktik, instruktur memeriksa setiap project yang dipakai: Deployment dan Service oracle, koneksi LABAPP ke FREEPDB1, saldo-jdbc beserta konfigurasi dan Secret yang sesuai, izin pods/exec dan deployment/scale, SQL*Plus serta expdp dan impdp di terminal klien, direktori LAB_DP yang dapat ditulis, dan /tmp/verify.sql yang dapat dibaca di Pod Oracle. Jika ada yang belum siap, jalankan sebagai demo, bukan praktik mandiri atau hasil penilaian terverifikasi.
 
 ## Slide 3
 
@@ -17,10 +21,10 @@ Verifikasi koneksi JDBC dan pemulihan satu tabel latihan dengan Oracle Data Pump
 Akses database
 Gunakan saldo-jdbc dan Oracle yang disiapkan instruktur. Pastikan akun LABAPP terhubung ke FREEPDB1.
 Pemeriksaan awal
-Siapkan SQL*Plus, expdp, impdp dan verify.sql. Jalankan perintah itu di terminal klien Oracle yang disediakan instruktur, apa pun OS laptop peserta. Nama host oracle hanya berlaku di jaringan tempat Service oracle tersedia. Jika terminal klien atau FREEPDB1 belum ada, ikuti demo instruktur dan tandai tahap Oracle belum terverifikasi.
+Siapkan SQL*Plus, expdp, impdp dan verify.sql. Jalankan perintah itu di terminal klien Oracle yang disediakan instruktur, apa pun OS laptop peserta. Nama host oracle hanya berlaku di jaringan tempat Service oracle tersedia. Praktik mandiri hanya jika Oracle dan saldo-jdbc sudah disiapkan di project latihan, LABAPP bisa masuk ke FREEPDB1, serta LAB_DP dan /tmp/verify.sql sudah diperiksa instruktur. Jika belum siap, ikuti demo dan tandai tahap terkait belum terverifikasi.
 Buka terminal klien dari Web Terminal: `oc exec -it deploy/oracle -- bash -lc 'export ORACLE_HOME=/opt/oracle/product/26ai/dbhomeFree; export PATH=$ORACLE_HOME/bin:$PATH; exec bash'`. Perintah `sqlplus`, `expdp`, dan `impdp` di panduan ini dijalankan di shell itu.
 Unduh checker dan panduan lab
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi9.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi9.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 
 Gunakan saldo-jdbc sebagai salinan khusus latihan dari saldo-api. Pastikan namanya belum dipakai. Sediakan image yang memiliki Spring JDBC, driver Oracle, dan runner di catatan bagian koneksi. Jangan mengubah Deployment saldo-api milik sesi 4. Gunakan kembali oracle-config, oracle-secret dan Service oracle dari sesi 8.
 
@@ -224,7 +228,7 @@ SELECT id, catatan FROM saldo_uji
 MINUS SELECT id, catatan FROM saldo_lab;
 Pastikan kedua query menghasilkan no rows selected dan bandingkan COUNT(*) pada masing-masing tabel.
 MINUS dua arah membandingkan pasangan id dan catatan yang berbeda. Duplikat identik tidak terlihat oleh MINUS. Bandingkan juga jumlah baris dan, jika perlu, frekuensi per pasangan. Penilaian memerlukan Oracle yang siap.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi9.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi9.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 `````
 
 ## Slide 23
@@ -249,7 +253,7 @@ Pemeriksaan mandiri
 Self-Check & Verification
 Oracle
 JDBC
-Jalankan baris pertama di Web Terminal. Jalankan baris kedua di SQL*Plus terminal klien. Instruktur sudah menyalin verify.sql ke /tmp/verify.sql di Pod Oracle.
+Jalankan baris pertama di Web Terminal. Jalankan baris kedua di SQL*Plus terminal klien. Sebelum menjalankan @/tmp/verify.sql, pastikan instruktur sudah menyalin file ke path itu di Pod Oracle. Unduhan di Web Terminal belum berada di Pod.
 Web Terminal dan SQL*Plus     /     Contoh hasil simulasi
 bash ~/cek-sesi9.sh
 @/tmp/verify.sql
@@ -257,7 +261,7 @@ bash ~/cek-sesi9.sh
 Lulus. Log JDBC_CHECK sesuai. Skor JDBC 40/80. Tambahkan hasil verify.sql satu kali.
 Jumlahkan skor JDBC dan restore satu kali. Jika Oracle belum tersedia, catat tahap yang belum diuji.
 Simpan satu hasil per tahap sebelum mengubah kondisi lab. Jika checker menampilkan Belum bisa dicek, periksa izin dan prasyarat sebelum melanjutkan. Hasil yang tercantum adalah contoh simulasi, bukan hasil uji langsung di akun peserta.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi9.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi9.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 MINUS dua arah membandingkan pasangan id dan catatan yang berbeda. Duplikat identik tidak terlihat oleh MINUS. Bandingkan juga jumlah baris dan, jika perlu, frekuensi per pasangan. Penilaian memerlukan Oracle yang siap.
 `````
 

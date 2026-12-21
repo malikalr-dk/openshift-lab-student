@@ -1,7 +1,7 @@
 # Panduan lab sesi 8: Persistent Storage & Database Integration
 
 
-**Pembaruan lokal:** checker sesi ini ada di folder yang sama, file `cek-sesi8.sh`. Simpan sebagai `~/cek-sesi8.sh`. Web Terminal tidak perlu Python.
+**Checker:** checker sesi ini ada di folder yang sama, file `cek-sesi8.sh`. Simpan sebagai `~/cek-sesi8.sh`. Web Terminal tidak perlu Python.
 
 ## Slide 3
 
@@ -20,7 +20,7 @@ Pemeriksaan awal
 Pastikan nama saldo-file dan saldo-uji belum dipakai untuk PVC dan Pod lain.
 Unduh checker dan panduan lab
 Buka slide 4 sebelum memulai praktik. Ikuti waktu pemeriksaan yang tertera pada setiap tahap.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi8.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi8.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 
 Instruktur menyiapkan satu project per kelompok, image UBI 9 dengan bash dan timeout yang diizinkan cluster, serta storage yang bisa ditulis oleh UID dari OpenShift. Siapkan juga Service oracle dengan backend Oracle latihan, port TCP 1521 dan service name FREEPDB1. Siapkan oracle-secret untuk akun lab LABAPP sesuai bagian konfigurasi. Gunakan Bash pada terminal dengan oc yang sudah login.
 
@@ -60,7 +60,7 @@ URL JDBC
 Setelah oracle-config dibuat, jalankan
 bash ~/cek-sesi8.sh jdbc
 Catat UID Pod pertama dan nama PV. Simpan hasil awal sebelum menghapus Pod.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi8.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi8.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 Kapan checker dijalankan?
 Pod pertama
 Setelah UID ditulis ke kedua file dan sebelum Pod dihapus, jalankan
@@ -411,7 +411,7 @@ oc exec saldo-uji -- cat /data/tanda
 oc exec saldo-uji -- ls -la /kerja
 Bandingkan isi file dengan UID yang Anda simpan sebelum menghapus Pod pertama.
 Nama Pod bisa dipakai kembali. UID baru dan isi file lama menunjukkan dua identitas berbeda. /data memakai PVC yang sama dan /kerja memakai emptyDir baru.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi8.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi8.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 `````
 
 ## Slide 24
@@ -445,7 +445,7 @@ Lulus. Pod berganti, penanda di PV tetap, file sementara hilang. Skor otomatis 6
 Lulus. URL JDBC di oracle-config sesuai. Skor otomatis 80/80.
 Pemeriksaan ini hanya membaca URL JDBC. Koneksi dan query Oracle diuji di sesi 9.
 Simpan satu hasil per tahap sebelum mengubah kondisi lab. Jika checker menampilkan Belum bisa dicek, periksa izin dan prasyarat sebelum melanjutkan. Hasil yang tercantum adalah contoh simulasi, bukan hasil uji langsung di akun peserta.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi8.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi8.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 Nama Pod bisa dipakai kembali. UID baru dan isi file lama menunjukkan dua identitas berbeda. /data memakai PVC yang sama dan /kerja memakai emptyDir baru.
 `````
 

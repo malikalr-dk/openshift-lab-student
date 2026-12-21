@@ -1,7 +1,7 @@
 # Panduan lab sesi 13: Helm Charts, Application Management & Autoscaling
 
 
-**Pembaruan lokal:** checker sesi ini ada di folder yang sama, file `cek-sesi13.sh`. Simpan sebagai `~/cek-sesi13.sh`. Web Terminal tidak perlu Python.
+**Checker:** checker sesi ini ada di folder yang sama, file `cek-sesi13.sh`. Simpan sebagai `~/cek-sesi13.sh`. Web Terminal tidak perlu Python.
 
 ## Slide 1
 
@@ -34,7 +34,7 @@ Pemeriksaan awal
 Periksa metrik CPU dan kuota untuk dua Pod. Gunakan nama release baru di project Sandbox Anda.
 Unduh checker dan panduan lab
 Buka slide 4 sebelum memulai praktik. Ikuti waktu pemeriksaan yang tertera pada setiap tahap.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi13.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi13.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 
 Instruktur menyediakan image Spring Boot latihan dengan /health di port 8080, sh dan GNU timeout, serta saldo-secret berisi TESTKEY fiktif yang tidak kosong. Jika Secret belum ada, buat sesuai latihan konfigurasi. Jangan gunakan kredensial nyata. Pastikan akun dapat mengelola Deployment, Service, Secret release dan HPA di project ini serta membaca Pod. Gunakan satu terminal Bash dengan oc dan Helm pada kubeconfig dan konteks yang sama.
 
@@ -76,7 +76,7 @@ Dua lalu satu Pod
 bash ~/cek-sesi13.sh scale "$R"
 bash ~/cek-sesi13.sh down "$R"
 Jalankan satu baris setiap kali tahapnya tercapai. Tunggu satu Pod siap sebelum uji beban.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi13.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi13.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 Enam tahap pemeriksaan
 Revisi 1 dan 2
 bash ~/cek-sesi13.sh install "$R"
@@ -315,7 +315,7 @@ helm install "$R" ./saldo -n "$NS" --wait
 Verifikasi API
 Akses /health melalui port lokal 18080. Respons UP-blue-true menunjukkan warna awal dan TESTKEY yang terisi.
 Helm membuat resource di project latihan. Tunggu rollout selesai sebelum mengirim permintaan pertama.
-Setelah instalasi berhasil, jalankan bash ~/cek-sesi13.sh install.
+Setelah instalasi berhasil, jalankan bash ~/cek-sesi13.sh install "$R".
 
 Jalankan dari direktori yang berisi folder saldo. Pastikan port lokal 18080 bebas. Fungsi berikut membuka koneksi ke satu Pod pilihan Service dan menutupnya kembali saat fungsi berakhir.
 
@@ -391,7 +391,7 @@ helm upgrade "$R" ./saldo -n "$NS" --set-string color=green --wait
 helm history "$R" -n "$NS"
 cek_saldo
 Setelah rollout selesai, revisi 2 aktif dan /health mengembalikan UP-green-true.
-Setelah versi green siap, jalankan bash ~/cek-sesi13.sh upgrade.
+Setelah versi green siap, jalankan bash ~/cek-sesi13.sh upgrade "$R".
 
 Tinjau hasil render sebelum menerapkan perubahan.
 
@@ -454,7 +454,7 @@ helm rollback "$R" 1 -n "$NS" --wait --timeout 4m
 cek_saldo
 helm history "$R" -n "$NS"
 Rollback menghasilkan revisi 3. Respons /health kembali menjadi UP-blue-true.
-Saat revisi 3 siap, jalankan bash ~/cek-sesi13.sh rollback.
+Saat revisi 3 siap, jalankan bash ~/cek-sesi13.sh rollback "$R".
 
 Pastikan revisi 1 pada release latihan ini memang berisi konfigurasi yang benar.
 
@@ -643,7 +643,7 @@ oc get deploy "$R" -n "$NS"
 oc get hpa "$R" -n "$NS"
 Cari event SuccessfulRescale. Bandingkan jumlah replika dan nomor revisi Helm pada kedua waktu.
 Helm mencatat rollback sebagai revisi baru yang memakai konfigurasi sebelumnya. HPA menyesuaikan target replika Deployment tanpa menjalankan helm upgrade. Periksa waktu dan alasan perubahan pada event HPA.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi13.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi13.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 `````
 
 ## Slide 24
@@ -674,7 +674,7 @@ bash ~/cek-sesi13.sh down "$R"
 Lulus. Tahap down sesuai. Skor otomatis 80/80.
 Jika TARGETS masih <unknown>, periksa metrik CPU. Catat tahap yang belum bisa diuji.
 Simpan satu hasil per tahap sebelum mengubah kondisi lab. Jika checker menampilkan Belum bisa dicek, periksa izin dan prasyarat sebelum melanjutkan. Hasil yang tercantum adalah contoh simulasi, bukan hasil uji langsung di akun peserta.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi13.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi13.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 Helm mencatat rollback sebagai revisi baru yang memakai konfigurasi sebelumnya. HPA menyesuaikan target replika Deployment tanpa menjalankan helm upgrade. Periksa waktu dan alasan perubahan pada event HPA.
 `````
 

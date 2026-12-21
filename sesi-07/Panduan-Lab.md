@@ -1,7 +1,7 @@
 # Panduan lab sesi 7: Network Policy, Firewall & Connectivity Troubleshooting
 
 
-**Pembaruan lokal:** checker sesi ini ada di folder yang sama, file `cek-sesi7.sh`. Simpan sebagai `~/cek-sesi7.sh`. Web Terminal tidak perlu Python.
+**Checker:** checker sesi ini ada di folder yang sama, file `cek-sesi7.sh`. Simpan sebagai `~/cek-sesi7.sh`. Web Terminal tidak perlu Python.
 
 ## Slide 3
 
@@ -20,7 +20,7 @@ Pemeriksaan awal
 Periksa izin membuat NetworkPolicy. Gunakan hanya project Sandbox Anda.
 Unduh checker dan panduan lab
 Buka slide 4 sebelum memulai praktik. Ikuti waktu pemeriksaan yang tertera pada setiap tahap.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi7.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi7.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 
 Gunakan satu project latihan per kelompok, Bash interaktif, dan sesi oc yang sudah masuk. Instruktur menyiapkan saldo-api dari sesi sebelumnya dengan /health melalui HTTP, ClusterIP IPv4, targetPort 8080, dan plugin jaringan yang menerapkan NetworkPolicy. Gunakan project tanpa proxy perantara atau service mesh untuk contoh ini.
 
@@ -62,7 +62,7 @@ Setelah isolasi
 Hapus hanya isolasi-cek, lalu jalankan
 bash ~/cek-sesi7.sh akhir
 Gunakan Pod cek-saldo yang sama. Simpan hasil setiap tahap sebelum melanjutkan.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi7.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi7.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 Kapan checker dijalankan?
 Sebelum isolasi
 Setelah cek-saldo menerima HTTP 200 dari ClusterIP, jalankan
@@ -331,7 +331,7 @@ for host in saldo-api "$IP"; do
 done
 Bandingkan hasil ini dengan uji ke ClusterIP saat isolasi masih aktif.
 Uji langsung ke ClusterIP melewati DNS. Pola berhasil, timeout, lalu berhasil lagi mendukung dugaan isolasi egress jika kondisi lain tetap. Satu paket SYN tanpa balasan belum mengidentifikasi penyebab.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi7.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi7.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 `````
 
 ## Slide 24
@@ -365,7 +365,7 @@ Lulus. Setelah isolasi-cek, klien timeout. Skor otomatis 60/80.
 Lulus. Setelah isolasi-cek dihapus, klien mendapat HTTP 200 lagi. Skor otomatis 80/80.
 Cocokkan hasil awal, tengah dan akhir. Catat jika ada aturan lain yang juga memilih klien.
 Simpan satu hasil per tahap sebelum mengubah kondisi lab. Jika checker menampilkan Belum bisa dicek, periksa izin dan prasyarat sebelum melanjutkan. Hasil yang tercantum adalah contoh simulasi, bukan hasil uji langsung di akun peserta.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi7.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi7.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 Uji langsung ke ClusterIP melewati DNS. Pola berhasil, timeout, lalu berhasil lagi mendukung dugaan isolasi egress jika kondisi lain tetap. Satu paket SYN tanpa balasan belum mengidentifikasi penyebab.
 `````
 

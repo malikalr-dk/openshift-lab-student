@@ -8,7 +8,9 @@ Materi praktik Sesi 2–14. Gunakan hanya akun dan project Sandbox latihan milik
 
 ## Unduh materi dari terminal
 
-Untuk lab OpenShift, jalankan perintah di **Web Terminal** dalam project Sandbox Anda. Untuk Sesi 12 (Ansible), gunakan terminal di laptop. Pilih salah satu cara berikut.
+Untuk lab OpenShift, jalankan perintah di **Web Terminal** dalam project Sandbox Anda. Untuk Sesi 12 (Ansible), gunakan terminal di laptop dengan Python 3.12–3.14. Pilih salah satu cara berikut.
+
+Sebelum memakai checker OpenShift, pastikan command -v oc dan command -v jq menampilkan lokasi program. Untuk checker yang memerlukan checksum, sediakan sha256sum atau shasum. Praktik HTTP memakai curl; Sesi 13 juga memakai Helm. Jika ada alat yang tidak tersedia, beri tahu instruktur sebelum mulai.
 
 ### 1. Git: ambil semua panduan, kode, dan checker
 
@@ -19,12 +21,15 @@ git clone https://github.com/malikalr-dk/openshift-lab-student.git
 cd openshift-lab-student
 ```
 
-Jika panduan memakai path `~/cek-sesi2.sh` atau `~/cek-alp.sh`, salin checker dari hasil clone. Pilih baris yang sesuai dengan sesi Anda:
+Jika panduan memakai path `~/cek-sesi2.sh`, `~/cek-sesi3.sh`, atau `~/cek-alp.sh`, salin checker dari hasil clone. Pilih baris yang sesuai dengan sesi Anda:
 
 ```bash
 cp sesi-02/cek-sesi2.sh "$HOME/cek-sesi2.sh"
+cp sesi-03/cek-sesi3.sh "$HOME/cek-sesi3.sh"
 cp sesi-14/cp5/cek-alp.sh "$HOME/cek-alp.sh"
 ```
+
+Untuk build aplikasi Sesi 4 dan Sesi 5, ikuti [penyiapan folder saldo-lab](sesi-04/Panduan-Lab.md#siapkan-direktori-build-dari-git) setelah clone.
 
 ### 2. curl: ambil satu checker tanpa clone
 
@@ -33,6 +38,8 @@ Jalankan hanya baris untuk sesi Anda. Perintah ini mengunduh checker, bukan kode
 ```bash
 # Sesi 2
 curl -fL https://raw.githubusercontent.com/malikalr-dk/openshift-lab-student/main/sesi-02/cek-sesi2.sh -o "$HOME/cek-sesi2.sh"
+# Sesi 3
+curl -fL https://raw.githubusercontent.com/malikalr-dk/openshift-lab-student/main/sesi-03/cek-sesi3.sh -o "$HOME/cek-sesi3.sh"
 # Sesi 14 (CP5)
 curl -fL https://raw.githubusercontent.com/malikalr-dk/openshift-lab-student/main/sesi-14/cp5/cek-alp.sh -o "$HOME/cek-alp.sh"
 ```

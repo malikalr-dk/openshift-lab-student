@@ -1,7 +1,24 @@
 # Panduan lab sesi 4: Deploying Spring Boot Application
 
 
-**Pembaruan lokal:** checker sesi ini ada di folder yang sama, file `cek-sesi4.sh`. Simpan sebagai `~/cek-sesi4.sh`. Web Terminal tidak perlu Python.
+**Checker:** checker sesi ini ada di folder yang sama, file `cek-sesi4.sh`. Simpan sebagai `~/cek-sesi4.sh`. Web Terminal tidak perlu Python.
+
+## Siapkan direktori build dari Git
+
+Jika memakai paket instruktur dan ~/saldo-lab sudah lengkap, lewati langkah salin ini. Jika memakai Git, jalankan dari folder openshift-lab-student hasil clone:
+
+~~~bash
+if [[ -e "$HOME/saldo-lab" || -L "$HOME/saldo-lab" ]]; then
+  printf '%s\n' 'Folder ~/saldo-lab sudah ada; periksa isinya, jangan ditimpa.'
+elif [[ -f sesi-04/saldo-lab/pom.xml && -f sesi-04/saldo-lab/Dockerfile && -d sesi-04/saldo-lab/src ]]; then
+  mkdir "$HOME/saldo-lab" &&
+    cp -R sesi-04/saldo-lab/pom.xml sesi-04/saldo-lab/Dockerfile sesi-04/saldo-lab/src "$HOME/saldo-lab/"
+else
+  printf '%s\n' 'Buka folder openshift-lab-student hasil clone, lalu ulangi langkah ini.'
+fi
+~~~
+
+Sebelum menjalankan build, masuk ke ~/saldo-lab dan periksa bahwa pom.xml, Dockerfile, dan src/ tersedia. Gunakan direktori ini juga untuk build ulang di Sesi 5. Deploy.yaml tidak perlu disalin untuk binary build.
 
 ## Slide 3
 
@@ -15,13 +32,13 @@ Anda akan melakukan build aplikasi Spring Boot, menjalankannya di OpenShift, lal
 Fokus latihan
 Build image dan deployment API cek saldo di OpenShift
 Sebelum mulai
-Buka project latihan di Web Terminal. Gunakan direktori saldo-lab yang berisi source code dan Dockerfile dari instruktur.
+Buka Web Terminal di project latihan. Siapkan ~/saldo-lab dari paket instruktur atau ikuti langkah Git di panduan lab.
 Pemeriksaan awal
 Periksa nama project dengan oc project -q. Pastikan nama saldo-api belum dipakai.
 Unduh checker dan panduan lab
 Siapkan direktori saldo-lab sebelum kelas atau susun bersama peserta dari contoh pom.xml, SaldoApp.java dan Dockerfile di catatan sesi ini. Gunakan file latihan sesi 4. Paket demo CI/CD sesi 14 memakai endpoint berbeda.
 
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi4.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi4.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 
 Sebelum kelas, coba alur pada Sandbox yang akan dipakai. Pastikan project mendukung build Docker, registry internal, Route dengan sertifikat tepercaya, akses Docker Hub dan Maven Central, serta kuota untuk build dan aplikasi. Bila dibatasi, gunakan project pelatihan dengan fasilitas yang sama.
 Jalankan di Bash, satu perintah setiap kali.
@@ -397,7 +414,7 @@ curl -i "https://$HOST/saldo"
 oc logs deploy/saldo-api --since=2m --timestamps
 Cari entri GET /saldo pada log aplikasi. Cocokkan waktunya dengan waktu pengujian.
 Contoh yang diharapkan adalah 404 di / dan 200 pada /health serta /saldo. Aplikasi tidak menyediakan handler di /. Perbaiki tautan yang dipakai rekan. Jangan menyimpulkan penyebab hanya dari satu kode HTTP. Jika hasil berbeda, periksa host, Pod, selector, dan log.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi4.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi4.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 `````
 
 ## Slide 23
@@ -429,7 +446,7 @@ bash ~/cek-sesi4.sh
 Lulus. Build, Deployment, Route, dan API sesuai sesi 4. Skor otomatis 80/80.
 Jika /health menampilkan UP-blue-false, TESTKEY memang belum dipasang pada tahap ini.
 Simpan satu hasil per tahap sebelum mengubah kondisi lab. Jika checker menampilkan Belum bisa dicek, periksa izin dan prasyarat sebelum melanjutkan. Hasil yang tercantum adalah contoh simulasi, bukan hasil uji langsung di akun peserta.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi4.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi4.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 Contoh yang diharapkan adalah 404 di / dan 200 pada /health serta /saldo. Aplikasi tidak menyediakan handler di /. Perbaiki tautan yang dipakai rekan. Jangan menyimpulkan penyebab hanya dari satu kode HTTP. Jika hasil berbeda, periksa host, Pod, selector, dan log.
 `````
 

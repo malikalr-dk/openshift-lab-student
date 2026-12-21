@@ -1,7 +1,7 @@
 # Panduan lab sesi 2: Kubernetes Fundamentals & Core Resources
 
 
-**Pembaruan lokal:** checker sesi ini ada di folder yang sama, file `cek-sesi2.sh`. Simpan sebagai `~/cek-sesi2.sh`. Web Terminal tidak perlu Python.
+**Checker:** checker sesi ini ada di folder yang sama, file `cek-sesi2.sh`. Simpan sebagai `~/cek-sesi2.sh`. Web Terminal tidak perlu Python.
 
 ## Slide 3
 
@@ -21,7 +21,7 @@ Gunakan project pribadi. Nama sesi2-demo harus tersedia sebelum membuat Deployme
 Buka Developer Sandbox
 Panduan aktivasi akun
 Unduh checker dan panduan lab
-Pakai checker sesi 2 dari instruktur. Simpan sebagai ~/cek-sesi2.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi2.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan token.
 `````
 
 ## Slide 16
@@ -220,12 +220,12 @@ Kubernetes
 Kondisi awal
 Gunakan Deployment sesi2-demo. Pastikan dua Pod berstatus Ready dan catat kedua namanya.
 Persiapan checker
-Pakai checker sesi 2 dari instruktur. Simpan sebagai ~/cek-sesi2.sh di Web Terminal.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi2.sh di Web Terminal.
 Sebelum menghapus Pod
 bash ~/cek-sesi2.sh awal
 Simpan hasil 40/80 sebelum melanjutkan.
 Unduh checker dan panduan lab
-Bagi peran dalam tim. Satu peserta mengoperasikan terminal di project miliknya, satu mencatat hasil, dan satu menjelaskan perubahan. Gunakan Deployment dari praktik sebelumnya. Jangan membuat Deployment kedua. Anggarkan sekitar 35 menit termasuk diskusi dan verifikasi. Pakai checker sesi 2 dari instruktur.
+Bagi peran dalam tim. Satu peserta mengoperasikan terminal di project miliknya, satu mencatat hasil, dan satu menjelaskan perubahan. Gunakan Deployment dari praktik sebelumnya. Jangan membuat Deployment kedua. Anggarkan sekitar 35 menit termasuk diskusi dan verifikasi. Ambil checker dari folder sesi di repositori peserta.
 Jalankan oc get deployment sesi2-demo. Tunggu READY 2/2. Tunjukkan baris Pod awal dan skor 40/80 dari tahap awal. Jangan lanjutkan jika checker belum berhasil.
 `````
 
@@ -257,10 +257,12 @@ Perintah dan contoh hasil simulasi
 bash ~/cek-sesi2.sh akhir
 
 Lulus. Satu Pod berganti, Deployment tetap sama. Skor otomatis 80/80.
+ReplicaSet sesi2-demo-84db95dc8f
 Pod lama sesi2-demo-84db95dc8f-n7z4v
 Pod baru sesi2-demo-84db95dc8f-x4v2b
+Simpan hasil ini.
 Satu UID berubah, satu UID bertahan, dan dua replika kembali siap pada ReplicaSet yang sama.
-Cuplikan ini berasal dari uji simulasi checker versi 2.1. Nama Pod tiap tim akan berbeda. Tahap akhir membandingkan UID Pod serta UID ReplicaSet dan Deployment. Pastikan generasi Deployment tidak berubah. Skor 80/80 mencakup kedua tahap, tidak perlu ditambah lagi dengan skor awal. Jika Pod lama masih Terminating, tunggu dan ulangi akhir. Jangan jalankan awal lagi kecuali ingin memulai latihan dari awal.
+Contoh simulasi ini mengikuti keluaran cek-sesi2.sh. Nama Pod tiap tim akan berbeda. Tahap akhir membandingkan UID Pod serta UID ReplicaSet dan Deployment. Pastikan generasi Deployment tidak berubah. Skor 80/80 mencakup kedua tahap, tidak perlu ditambah lagi dengan skor awal. Jika Pod lama masih Terminating, tunggu dan ulangi akhir. Jangan jalankan awal lagi kecuali ingin memulai latihan dari awal.
 `````
 
 ## Slide 31

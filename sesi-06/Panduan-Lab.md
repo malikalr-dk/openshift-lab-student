@@ -1,7 +1,7 @@
 # Panduan lab sesi 6: OpenShift Networking, Service & Route
 
 
-**Pembaruan lokal:** checker sesi ini ada di folder yang sama, file `cek-sesi6.sh`. Simpan sebagai `~/cek-sesi6.sh`. Web Terminal tidak perlu Python.
+**Checker:** checker sesi ini ada di folder yang sama, file `cek-sesi6.sh`. Simpan sebagai `~/cek-sesi6.sh`. Web Terminal tidak perlu Python.
 
 ## Slide 3
 
@@ -19,7 +19,7 @@ Periksa Pod saldo-api. Pastikan /health mengembalikan UP-green-true.
 Pemeriksaan awal
 Gunakan Web Terminal untuk perintah oc. Siapkan browser untuk menguji URL HTTPS.
 Unduh checker dan panduan lab
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi6.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi6.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 
 Gunakan project Sandbox masing-masing dan Web Terminal. Gunakan aplikasi fiktif yang melayani HTTP pada 0.0.0.0:8080 dan GET /health. Route Sandbox dapat diakses publik. Gunakan data fiktif dan periksa sertifikat HTTPS. Pastikan izin membaca Pod, Deployment dan EndpointSlice, menjalankan pods/exec serta membuat dan menghapus Service dan Route.
 
@@ -317,7 +317,7 @@ oc get endpointslice -l kubernetes.io/service-name=saldo-uji
 oc get pods -l app=saldo-api -o wide
 Periksa kondisi ready pada EndpointSlice. Uji /health dan /saldo melalui kedua Route.
 Dua ClusterIP dapat mengarah ke Pod yang sama. Jika satu-satunya endpoint berhenti, kedua Service kehilangan tujuan sampai ada Pod siap lainnya.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi6.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi6.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 `````
 
 ## Slide 23
@@ -349,7 +349,7 @@ bash ~/cek-sesi6.sh
 Lulus. Service, Route, dan akses dari klien-lab sesuai sesi 6. Skor otomatis 80/80.
 Jika akses internal berhasil, periksa juga host Route, terminasi TLS dan Service tujuan.
 Simpan satu hasil per tahap sebelum mengubah kondisi lab. Jika checker menampilkan Belum bisa dicek, periksa izin dan prasyarat sebelum melanjutkan. Hasil yang tercantum adalah contoh simulasi, bukan hasil uji langsung di akun peserta.
-Pakai checker sesi ini dari instruktur. Simpan sebagai ~/cek-sesi6.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
+Ambil checker dari folder sesi di repositori peserta. Simpan sebagai ~/cek-sesi6.sh di Web Terminal. Tidak perlu Python. Periksa oc project -q. Pakai project Sandbox milikmu. Jangan bagikan akun atau token.
 Dua ClusterIP dapat mengarah ke Pod yang sama. Jika satu-satunya endpoint berhenti, kedua Service kehilangan tujuan sampai ada Pod siap lainnya.
 `````
 

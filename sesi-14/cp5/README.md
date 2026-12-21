@@ -11,4 +11,8 @@ bash ~/cek-alp.sh rollback
 bash ~/cek-alp.sh recovery
 ```
 
+Pulihkan probe ke /health. Jika template hasil rollback sudah sama dengan baseline, tambahkan anotasi baru di spec.template.metadata.annotations, misalnya lab.openshift.local/recovery: "cp5-1". Gunakan nilai baru bila sudah dipakai. Jangan ubah image atau pengaturan lain. Terapkan manifest, pastikan revisi bertambah dan Pod baru Ready, lalu jalankan checker recovery.
+
+Checker memerlukan Bash, oc, jq, curl, dan sha256sum atau shasum.
+
 Gunakan satu project selama empat tahap. Simpan hasil sebelum melanjutkan. Skor pada tahap pemulihan adalah kumulatif, bukan poin tambahan untuk dijumlahkan.
