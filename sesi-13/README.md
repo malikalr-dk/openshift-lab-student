@@ -1,10 +1,17 @@
 # Sesi 13: Helm Charts, Application Management & Autoscaling
 
-**Lingkungan:** OpenShift Web Terminal dengan Helm
-**Target praktik:** Amati install, upgrade, rollback, dan HPA.
+**Lingkungan:** OpenShift Web Terminal, project Sandbox sendiri, Helm 3.
+**Target praktik:** install, upgrade, rollback dan HPA.
 
-- [Panduan praktik](Panduan-Lab.md).
-- [Checker Sesi 13](cek-sesi13.sh).
-- Gunakan Helm di project latihan dan nilai release yang sama di semua tahap. Persiapan chart ada di panduan.
+Gunakan seluruh folder sesi-13 dari clone repositori peserta:
 
-Simpan checker ke direktori home Web Terminal dan pakai hanya project Sandbox yang ditugaskan.
+```bash
+cd ~/openshift-lab-student/sesi-13
+source ./siapkan-lab.sh
+```
+
+Ikuti [Panduan praktik](Panduan-Lab.md). Setup memeriksa project dan digest image yang telah disediakan, menyiapkan chart dan helper pada direktori kerja baru, lalu mengatur variabel release. Jalankan perintah Helm langsung di terminal yang sama.
+
+- [Chart](saldo/Chart.yaml) dan [values](saldo/values.yaml).
+- [Checker Sesi 13](cek-sesi13.sh), disalin oleh setup ke LAB. Checker lama tetap kompatibel.
+- [Referensi manual (opsional)](Referensi-Manual.md). Jangan campur langkah manual dan praktik utama.

@@ -31,6 +31,8 @@ cp sesi-14/cp5/cek-alp.sh "$HOME/cek-alp.sh"
 
 Untuk build aplikasi Sesi 4 dan Sesi 5, ikuti [penyiapan folder saldo-lab](sesi-04/Panduan-Lab.md#siapkan-direktori-build-dari-git) setelah clone.
 
+Sesi 13 memerlukan chart dan helper di seluruh folder sesi, bukan hanya checker. Ikuti [persiapan Sesi 13](sesi-13/README.md) di lokasi clone lokal Anda.
+
 ### 2. curl: ambil satu checker tanpa clone
 
 Jalankan hanya baris untuk sesi Anda. Perintah ini mengunduh checker, bukan kode atau panduan lab.

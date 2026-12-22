@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  selector:
+    matchLabels:
+      instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        instance: {{ .Release.Name }}
+    spec:
+      containers:
+        - name: api
+          image: {{ required "Jalankan source ./siapkan-lab.sh agar image dipilih dari project latihan." .Values.image | quote }}
+          ports:
+            - containerPort: 8080
+          env:
+            - name: COLOR
+              value: {{ .Values.color | quote }}
+            - name: TESTKEY
+              valueFrom:
+                secretKeyRef:
+                  name: saldo-secret
+                  key: TESTKEY
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+            periodSeconds: 5
+            timeoutSeconds: 3

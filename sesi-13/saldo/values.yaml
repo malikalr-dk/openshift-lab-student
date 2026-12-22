@@ -1,0 +1,4 @@
+# siapkan-lab.sh mengisi image dengan digest dari ImageStreamTag saldo:1.0.
+image: ""
+color: blue
+autoscaling: false
