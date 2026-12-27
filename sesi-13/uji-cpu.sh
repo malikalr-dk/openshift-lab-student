@@ -3,11 +3,18 @@
 set -euo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/lab-common.sh"
 s13_init
-command -v timeout >/dev/null || s13_fail 'GNU timeout belum tersedia di terminal.'
-timeout --version | grep -q 'GNU coreutils' || s13_fail 'GNU timeout diperlukan untuk membatasi proses lokal.'
+local_timeout=""
+for cmd in timeout gtimeout; do
+  if command -v "$cmd" >/dev/null && "$cmd" --version 2>/dev/null | grep -q 'GNU coreutils'; then
+    local_timeout="$cmd"
+    break
+  fi
+done
+[[ -n $local_timeout ]] || s13_fail 'GNU timeout/gtimeout diperlukan untuk membatasi proses lokal.'
 s13_deployment
 s13_hpa
 s13_require_stage hpa
+bash "$LAB_DIR/cek-prasyarat-hpa.sh"
 s13_ready 1 || s13_fail 'Pastikan HPA memiliki metrik CPU, target/current 1 dan Deployment 1/1 Ready. Simpan checker hpa dahulu.'
 [[ $(s13_read auth can-i create pods --subresource=exec) == yes ]] || s13_fail 'Tidak ada izin exec. Gunakan contoh hitungan di slide.'
 jq -e --arg image "$LAB_IMAGE" '
@@ -39,7 +46,7 @@ fi
 echo "Uji CPU maksimal 90 detik pada Pod $pod (container api)."
 # Timeout remote membatasi beban bahkan bila koneksi/Web Terminal terputus.
 # Timeout lokal membatasi sesi oc exec jika koneksi macet.
-timeout --preserve-status -k 5s 110s oc --context "$LAB_CTX" -n "$LAB_NS" exec "pod/$pod" -c api -- timeout -k 2s 90s sh -c 'while :; do :; done' &
+"$local_timeout" --preserve-status -k 5s 110s oc --context "$LAB_CTX" -n "$LAB_NS" exec "pod/$pod" -c api -- timeout -k 2s 90s sh -c 'while :; do :; done' &
 uji=$!
 cleanup() {
   if [[ -n ${uji:-} ]]; then kill "$uji" 2>/dev/null || true; wait "$uji" 2>/dev/null || true; fi

@@ -7,7 +7,7 @@ if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
 fi
 
 _s13_setup() {
-  local src ctx ns image version r lab names helm_names pods attempt required resource verb
+  local src ctx ns image image_tag version r lab names helm_names pods attempt required resource verb
   src=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P) || return 1
   for required in oc jq helm curl mktemp cp; do
     command -v "$required" >/dev/null || { echo "Perintah $required belum tersedia." >&2; return 2; }
@@ -45,9 +45,14 @@ _s13_setup() {
   oc --context "$ctx" -n "$ns" get secret saldo-secret -o name || {
     echo 'Secret saldo-secret belum ada atau tidak bisa dibaca. Siapkan melalui latihan sebelumnya.' >&2; return 2;
   }
-  image=$(oc --context "$ctx" -n "$ns" get istag saldo:1.0 -o jsonpath='{.image.dockerImageReference}') || return 2
+  image_tag=${SALDO_IMAGE_TAG:-saldo:1.0}
+  if [[ ! $image_tag =~ ^[a-z0-9][a-z0-9.-]*:[A-Za-z0-9_][A-Za-z0-9_.-]*$ ]]; then
+    echo 'SALDO_IMAGE_TAG harus berbentuk nama-imagestream:tag di project latihan.' >&2
+    return 2
+  fi
+  image=$(oc --context "$ctx" -n "$ns" get istag "$image_tag" -o jsonpath='{.image.dockerImageReference}') || return 2
   if [[ ! $image =~ ^[a-zA-Z0-9._:/-]+@sha256:[a-f0-9]{64}$ ]]; then
-    echo 'Tag saldo:1.0 harus menunjuk ke image dengan digest sha256. Minta bantuan instruktur.' >&2
+    echo "Tag $image_tag harus menunjuk ke image dengan digest sha256. Minta bantuan instruktur." >&2
     return 2
   fi
   # Cari nama release yang tidak bertabrakan dengan resource yang sudah ada.
@@ -69,7 +74,7 @@ _s13_setup() {
   if ! (
     umask 077
     cp -R -- "$src/saldo" "$lab/saldo" &&
-    cp -- "$src"/{lab-common,cek-lab,cek-saldo,uji-cpu,pantau-down,cek-sesi13}.sh "$lab/" &&
+    cp -- "$src"/{lab-common,cek-lab,cek-saldo,cek-prasyarat-hpa,uji-cpu,pantau-down,cek-sesi13}.sh "$lab/" &&
     printf 'image: "%s"\ncolor: blue\nautoscaling: false\n' "$image" > "$lab/saldo/values.yaml" &&
     printf '%s\n' "$ctx" "$ns" "$r" "$image" > "$lab/.s13-lab"
   ); then

@@ -6,6 +6,8 @@ s13_init
 command -v curl >/dev/null || s13_fail 'curl belum tersedia.'
 s13_deployment
 s13_service
+color=$(jq -er '[.spec.template.spec.containers[] | select(.name=="api") | .env[]? | select(.name=="COLOR") | .value] | if length==1 then .[0] else error("COLOR tidak unik") end' <<<"$DEP_JSON") || s13_fail 'COLOR tidak bisa dibaca.'
+[[ $color == blue || $color == green ]] || s13_fail 'COLOR bukan blue atau green.'
 s13_oc rollout status "deploy/$LAB_R" --timeout=4m
 log=$(mktemp "$LAB_DIR/pf.XXXXXX")
 pf=''
@@ -22,8 +24,9 @@ for i in {1..15}; do
   kill -0 "$pf" 2>/dev/null || break
   port=$(sed -nE 's/^Forwarding from 127\.0\.0\.1:([0-9]+) -> 8080[[:space:]]*$/\1/p' "$log" | head -n1)
   if [[ $port =~ ^[0-9]+$ && $port -ge 1 && $port -le 65535 ]]; then
-    curl -fsS --max-time 5 "http://127.0.0.1:$port/health"
-    echo
+    body=$(curl --noproxy '*' -fsS --max-time 5 "http://127.0.0.1:$port/health") || s13_fail 'Endpoint /health gagal diakses.'
+    [[ $body == "UP-$color-true" ]] || { echo "Respons /health harus UP-$color-true." >&2; exit 1; }
+    printf '%s\n' "$body"
     exit 0
   fi
   sleep 1

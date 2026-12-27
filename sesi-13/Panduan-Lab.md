@@ -6,7 +6,9 @@ Pada praktik ini, COLOR pada API cek saldo berubah dari blue menjadi green, lalu
 
 ## 1. Persiapan di Web Terminal Sandbox
 
-Gunakan project Sandbox milik sendiri. Siapkan Bash, Helm 3, oc, jq, curl, serta sha256sum atau shasum untuk checker. Instruktur menyediakan image Spring Boot **saldo:1.0** dengan endpoint /health pada port 8080, dan Secret **saldo-secret** berisi key TESTKEY fiktif yang tidak kosong. HPA memerlukan metrik CPU, kuota untuk dua Pod, izin HPA/exec serta GNU timeout pada Web Terminal dan container.
+Gunakan project Sandbox milik sendiri. Siapkan Bash, Helm 3, oc, jq, curl, serta sha256sum atau shasum untuk checker. Instruktur menyediakan image Spring Boot **saldo:1.0** dengan endpoint /health pada port 8080, dan Secret **saldo-secret** berisi key TESTKEY fiktif yang tidak kosong. HPA memerlukan metrik CPU, kuota untuk dua Pod, izin HPA/exec serta GNU timeout pada Web Terminal dan container (di macOS, GNU gtimeout juga diterima).
+
+Jika `timeout --version` di container tidak menampilkan GNU coreutils, gunakan [image uji yang disiapkan instruktur](README.md#image-uji-hpa-untuk-instruktur).
 
 Jika akun belum siap atau izin HPA/exec dibatasi, ikuti demo instruktur. Jangan mengulang percobaan tanpa memahami penyebabnya.
 
@@ -36,7 +38,7 @@ cd ~/openshift-lab-student/sesi-13
 source ./siapkan-lab.sh
 ```
 
-Script memeriksa project aktif, izin dasar, Secret latihan, dan digest image dari ImageStreamTag saldo:1.0. Script menyiapkan direktori kerja baru di dalam home, menyalin chart dan helper, lalu mengisi variabel berikut dalam terminal yang sama:
+Script memeriksa project aktif, izin dasar, Secret latihan, dan digest image dari ImageStreamTag saldo:1.0 atau tag yang ditentukan instruktur lewat SALDO_IMAGE_TAG. Script menyiapkan direktori kerja baru di dalam home, menyalin chart dan helper, lalu mengisi variabel berikut dalam terminal yang sama:
 
 - NS: project latihan.
 - R: nama release baru dalam format saldo-h13-angka-angka.
@@ -112,12 +114,14 @@ Contoh kondisi yang diharapkan: revisi 3 mencatat rollback ke 1, respons UP-blue
 Tunggu rollout stabil dengan satu Pod Ready. Periksa CPU; bila metrik atau izin tidak tersedia, laporkan keterbatasan tersebut dan ikuti perhitungan/demonstrasi instruktur.
 
 ```bash
-oc adm top pods -n "$NS" -l instance="$R"
+bash ./cek-prasyarat-hpa.sh
 helm template "$R" ./saldo -n "$NS" --set autoscaling=true
 helm upgrade "$R" ./saldo -n "$NS" --set autoscaling=true --wait --timeout 4m
 oc -n "$NS" get hpa "$R"
 oc -n "$NS" describe hpa "$R"
 ```
+
+Jangan lanjutkan upgrade apabila preflight belum sesuai. Preflight membaca metrik dan ResourceQuota untuk satu Pod tambahan; kapasitas ini tidak menjamin scheduling.
 
 HPA menargetkan CPU utilization 50% dari CPU request 100m, dengan minimum satu dan maksimum dua replika. CPU limit tetap 500m. Stabilization window untuk scale down adalah 60 detik.
 
@@ -157,7 +161,7 @@ Jalankan hanya setelah checker scale Lulus:
 bash ./pantau-down.sh
 ```
 
-Helper memantau hingga satu replika siap selama kira-kira 200 detik tanpa mengubah resource. CPU turun tidak berarti HPA langsung menurunkan replika: stabilization window mempertimbangkan rekomendasi selama 60 detik terakhir. Jika target/current replika sudah satu dan Deployment READY 1/1, simpan hasil:
+Helper memantau hingga satu replika siap dengan maksimal 20 pemeriksaan dan jeda 10 detik, ditambah waktu panggilan API tanpa mengubah resource. CPU turun tidak berarti HPA langsung menurunkan replika: stabilization window mempertimbangkan rekomendasi selama 60 detik terakhir. Jika target/current replika sudah satu dan Deployment READY 1/1, simpan hasil:
 
 ```bash
 bash ./cek-sesi13.sh down "$R"
@@ -181,7 +185,7 @@ Jalankan checker setiap tahap saat kondisi yang sesuai tercapai. Simpan hasil ak
 | scale | HPA dan Deployment 2, event rescale baru | 70/80 |
 | down | HPA dan Deployment 1, event rescale baru | 80/80 |
 
-Enam tahap checker bergantung pada catatan sebelumnya, release yang sama, dan Deployment/HPA yang sama. Jika terminal baru membuat state checker hilang, laporkan ke instruktur. Checker menguji kondisi cluster/riwayat; respons /health adalah bukti pengamatan terpisah. Penilaian diskusi tim tetap 20 poin: jelaskan revisi setelah rollback (10) dan cocokkan event HPA dengan perubahan replika (10).
+Enam tahap checker bergantung pada catatan sebelumnya, release yang sama, dan Deployment/HPA yang sama. Jika terminal baru membuat state checker hilang, laporkan ke instruktur. Checker juga memverifikasi respons /health dari satu backend melalui port-forward lokal sementara. Helper cek-saldo tetap berguna untuk pengamatan terpisah. Penilaian diskusi tim tetap 20 poin: jelaskan revisi setelah rollback (10) dan cocokkan event HPA dengan perubahan replika (10).
 
 Diskusi: mengapa riwayat release tetap pada revisi 4 saat jumlah Pod berubah? Cocokkan event HPA dan perubahan target replika dengan perintah helm history. Jika angka CPU turun, kapan HPA boleh mengurangi replika? Gunakan bukti hasil praktik, bukan angka simulasi sebagai hasil observasi.
 
@@ -208,6 +212,6 @@ Jangan menghapus saldo-api, saldo-secret, image, atau resource sesi sebelumnya. 
 
 - [Chart siap pakai](saldo/Chart.yaml) dan [values](saldo/values.yaml).
 - [Referensi manual opsional](Referensi-Manual.md), untuk mempelajari cara menulis manifest/fungsi sendiri. Jangan mencampur langkahnya dengan praktik utama.
-- Checker lama tetap tersedia sebagai [cek-sesi13.sh](cek-sesi13.sh). Path ~/cek-sesi13.sh masih bisa dipakai jika sudah disimpan sebelumnya, tetapi praktik utama menggunakan salinan yang disiapkan dalam LAB.
+- Checker terbaru tersedia sebagai [cek-sesi13.sh](cek-sesi13.sh). Gunakan salinan checker terbaru yang disiapkan dalam LAB; jangan gunakan salinan lama.
 - [Helm 3: Charts](https://helm.sh/docs/v3/topics/charts/), [Using Helm](https://helm.sh/docs/v3/intro/using_helm/)
 - [Kubernetes: Resource Management for Pods](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/), [Horizontal Pod Autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)

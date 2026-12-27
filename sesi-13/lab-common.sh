@@ -48,7 +48,8 @@ s13_hpa() {
   jq -e --arg r "$LAB_R" '
     .spec.scaleTargetRef == {apiVersion:"apps/v1",kind:"Deployment",name:$r}
     and .spec.minReplicas == 1 and .spec.maxReplicas == 2
-    and any(.spec.metrics[]?; .resource.name == "cpu" and .resource.target.averageUtilization == 50)
+    and (.spec.metrics | length == 1)
+    and any(.spec.metrics[]?; .type == "Resource" and .resource.name == "cpu" and .resource.target.type == "Utilization" and .resource.target.averageUtilization == 50)
     and .spec.behavior.scaleDown.stabilizationWindowSeconds == 60
   ' >/dev/null <<<"$HPA_JSON" || s13_fail 'Konfigurasi HPA berbeda dari chart latihan.'
 }

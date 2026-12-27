@@ -7,7 +7,7 @@ s13_init
 s13_deployment
 s13_hpa
 s13_require_stage scale
-echo 'Jalankan hanya setelah checker scale Lulus. Menunggu HPA dan Deployment kembali ke satu replika.'
+echo 'Menunggu satu replika, maksimal 20 kali pemeriksaan dengan jeda 10 detik. Waktu API dapat menambah durasi.'
 for i in {1..20}; do
   s13_deployment
   s13_hpa
